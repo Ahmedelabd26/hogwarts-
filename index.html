@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏰 هوجورتس: أسرار التعاويذ المفقودة</title>
+    <style>
+        :root {
+            --bg-color: #0a1f0e;
+            --text-color: #b8c5c0;
+            --accent-color: #c4a747;
+            --card-bg: rgba(15, 10, 8, 0.82);
+            --card-border: rgba(184, 197, 192, 0.3);
+            --btn-bg: #1a4a2a;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(ellipse at 30% 40%, rgba(26, 80, 40, 0.2) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 60%, rgba(15, 50, 25, 0.18) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.5) 0%, transparent 70%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 8 Q48 28 60 35 Q48 42 40 58 Q32 42 20 35 Q32 28 40 8Z' fill='none' stroke='rgba(140,160,145,0.03)' stroke-width='1.5'/%3E%3C/svg%3E");
+            background-size: auto, auto, auto, 80px 80px;
+            min-height: 100vh;
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+            transition: background-color 1.2s ease, color 0.8s ease;
+        }
+        .vignette-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.4) 65%, rgba(0,0,0,0.8) 100%);
+        }
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.8;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(108vh) translateX(0) scale(0); opacity: 0; }
+            8% { opacity: 0.9; }
+            45% { opacity: 0.55; }
+            85% { opacity: 0.08; }
+            100% { transform: translateY(-12vh) translateX(35px) scale(2); opacity: 0; }
+        }
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .landing-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+            width: 100%;
+            max-width: 600px;
+            animation: fadeSlideIn 0.7s ease-out;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .landing-page.hidden { display: none; }
+        .hogwarts-crest { text-align: center; }
+        .hogwarts-crest .snake-icon {
+            font-size: 70px;
+            display: block;
+            animation: snakeSway 3.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(26,160,70,0.45));
+        }
+        @keyframes snakeSway {
+            0%,100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+        .hogwarts-crest h1 {
+            font-size: 2.2em;
+            color: #b8c5c0;
+            text-shadow: 0 0 18px rgba(184,197,192,0.5), 0 2px 6px rgba(0,0,0,0.8);
+            letter-spacing: 2px;
+            margin-top: 4px;
+            font-variant: small-caps;
+        }
+        .hogwarts-crest .subtitle {
+            font-size: 1em;
+            color: #c4a747;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+        .presented-by {
+            background: rgba(10,35,20,0.7);
+            border: 1px solid rgba(184,197,192,0.45);
+            border-radius: 22px;
+            padding: 10px 24px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 18px rgba(13,59,30,0.4);
+            font-size: 0.95em;
+        }
+        .presented-by span { color: #c4a747; font-weight: bold; }
+        .input-group { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+        .input-group label { font-size: 1.1em; color: #b8c5c0; font-weight: bold; }
+        .input-group input {
+            padding: 13px 18px;
+            font-size: 1.1em;
+            border-radius: 28px;
+            border: 2px solid rgba(184,197,192,0.5);
+            background: rgba(6,22,12,0.8);
+            color: #f0e6d3;
+            font-family: inherit;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #c4a747;
+            box-shadow: 0 0 22px rgba(196,167,71,0.35);
+            background: rgba(8,30,15,0.9);
+        }
+        .houses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+            max-width: 460px;
+        }
+        .house-card {
+            padding: 16px 12px;
+            border-radius: 16px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.25,0.8,0.25,1.2);
+            border: 2px solid transparent;
+            background: rgba(18,18,18,0.65);
+            backdrop-filter: blur(4px);
+            color: #bbb;
+            user-select: none;
+        }
+        .house-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.55); color: #fff; }
+        .house-card .house-emoji { font-size: 2.4em; display: block; margin-bottom: 4px; transition: transform 0.3s; }
+        .house-card:hover .house-emoji { transform: scale(1.18); }
+        .house-card.gryffindor { border-color: rgba(180,30,30,0.4); background: rgba(116,0,1,0.18); }
+        .house-card.gryffindor.selected { border-color: #d4a017; background: rgba(116,0,1,0.5); }
+        .house-card.ravenclaw { border-color: rgba(30,50,120,0.4); background: rgba(14,26,64,0.18); }
+        .house-card.ravenclaw.selected { border-color: #946f3c; background: rgba(14,26,64,0.5); }
+        .house-card.hufflepuff { border-color: rgba(180,160,30,0.4); background: rgba(70,60,12,0.18); }
+        .house-card.hufflepuff.selected { border-color: #ecb939; background: rgba(70,60,12,0.5); }
+        .house-card.slytherin-card { border-color: rgba(26,140,60,0.4); background: rgba(13,59,30,0.22); }
+        .house-card.slytherin-card.selected { border-color: #2ecc71; background: rgba(13,59,30,0.55); }
+        .house-card.selected { transform: scale(1.03); box-shadow: 0 0 32px rgba(255,215,0,0.4)!important; }
+        .btn-start {
+            padding: 14px 44px;
+            font-size: 1.2em;
+            font-weight: bold;
+            font-family: inherit;
+            letter-spacing: 2px;
+            border-radius: 32px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #1a5c30, #0d3b1e);
+            color: #b8c5c0;
+            border: 2px solid #c4a747;
+            transition: all 0.4s;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+        }
+        .btn-start:hover:not(:disabled) {
+            background: linear-gradient(135deg, #1f703a, #125228);
+            box-shadow: 0 10px 30px rgba(26,170,75,0.4);
+            transform: translateY(-3px);
+            color: #fff;
+        }
+        .btn-start:disabled { opacity: 0.35; cursor: not-allowed; }
+        .escape-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+            max-width: 620px;
+            animation: fadeSlideIn 0.55s ease-out;
+        }
+        .escape-page.active { display: flex; }
+        .stage-indicator {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 0.85em;
+            color: var(--text-color);
+        }
+        .stage-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(184,197,192,0.25);
+            transition: all 0.5s;
+        }
+        .stage-dot.done { background: #2ecc71; box-shadow: 0 0 8px rgba(46,204,113,0.6); }
+        .stage-dot.current { background: var(--accent-color); box-shadow: 0 0 12px var(--accent-color); }
+        .user-banner {
+            background: rgba(10,30,18,0.65);
+            border: 1px solid rgba(184,197,192,0.35);
+            border-radius: 16px;
+            padding: 10px 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            font-size: 0.9em;
+            width: 100%;
+        }
+        .user-banner .user-name-display { color: #c4a747; font-weight: bold; font-size: 1.15em; }
+        .music-toggle {
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: 0.3s;
+            align-self: flex-end;
+        }
+        .music-toggle:hover { background: rgba(196,167,71,0.15); }
+        .riddle-card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 20px;
+            padding: 28px 22px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(7px);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+            transition: all 0.4s;
+        }
+        .riddle-card .riddle-title {
+            font-size: 0.85em;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .riddle-card .riddle-text {
+            font-size: 1.2em;
+            color: #ece4d5;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 14px;
+            white-space: pre-line;
+        }
+        .answer-input {
+            padding: 12px 18px;
+            font-size: 1.05em;
+            border-radius: 24px;
+            border: 2px solid var(--card-border);
+            background: rgba(6,22,12,0.7);
+            color: #f0e6d3;
+            font-family: inherit;
+            text-align: center;
+            width: 80%;
+            max-width: 340px;
+            transition: all 0.3s;
+        }
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 18px rgba(196,167,71,0.3);
+        }
+        .btn-check {
+            padding: 11px 32px;
+            font-size: 1em;
+            font-weight: bold;
+            font-family: inherit;
+            letter-spacing: 1px;
+            border-radius: 24px;
+            cursor: pointer;
+            background: var(--btn-bg);
+            color: #fff;
+            border: 2px solid var(--accent-color);
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            margin-top: 8px;
+        }
+        .btn-check:hover { background: #1d5c34; }
+        .btn-next {
+            padding: 11px 32px;
+            font-size: 1em;
+            font-weight: bold;
+            font-family: inherit;
+            letter-spacing: 1px;
+            border-radius: 24px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            transition: all 0.3s;
+            display: none;
+            margin-top: 4px;
+        }
+        .btn-next.show { display: inline-block; }
+        .article-box {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--accent-color);
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 18px;
+            color: #e0d5c1;
+            font-size: 0.95em;
+            line-height: 1.7;
+            text-align: right;
+            display: none;
+            animation: fadeSlideIn 0.5s ease-out;
+        }
+        .article-box.show { display: block; }
+        .result-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 550px;
+            animation: fadeSlideIn 0.7s ease-out;
+        }
+        .result-page.active { display: flex; }
+        .result-trophy {
+            font-size: 90px;
+            animation: bounceIn 0.8s cubic-bezier(0.25,0.8,0.25,1.2);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .result-card {
+            background: rgba(15,10,8,0.85);
+            border: 2px solid #c4a747;
+            border-radius: 20px;
+            padding: 28px;
+            width: 100%;
+            backdrop-filter: blur(7px);
+            text-align: center;
+        }
+        .btn-restart {
+            padding: 13px 38px;
+            font-size: 1.1em;
+            font-weight: bold;
+            font-family: inherit;
+            letter-spacing: 1px;
+            border-radius: 28px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #1a5c30, #0d3b1e);
+            color: #b8c5c0;
+            border: 2px solid #c4a747;
+            transition: all 0.3s;
+        }
+        .footer-credit {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85em;
+            color: rgba(184,197,192,0.5);
+            letter-spacing: 1px;
+        }
+        .special-message {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #c4a747;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            color: #f0e6d3;
+            font-size: 0.95em;
+            line-height: 1.7;
+            text-align: right;
+        }
+        @media (max-width: 600px) {
+            .riddle-card .riddle-text { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="vignette-overlay" id="vignetteOverlay"></div>
+    <div class="particles-container" id="particlesContainer"></div>
+    <div class="main-wrapper">
+        <div class="landing-page" id="landingPage">
+            <div class="hogwarts-crest">
+                <span class="snake-icon">🐍</span>
+                <h1>Hogwarts</h1>
+                <p class="subtitle">أسرار التعاويذ المفقودة</p>
+            </div>
+            <div class="presented-by">
+                <span>🐍 غرفة هروب من تقديم طلاب سليذرين 🐍</span>
+                <p style="font-size:0.8em;color:#b8c5c0;">ـ 5 تعاويذ ـ كل إجابة تكشف مقالًا سحريًا ـ</p>
+            </div>
+            <div class="input-group">
+                <label for="userName">📜 اسمك الكامل:</label>
+                <input type="text" id="userName" placeholder="اكتب اسمك هنا..." maxlength="40">
+            </div>
+            <p style="color:#b8c5c0;font-weight:bold;">🏰 اختر منزلك:</p>
+            <div class="houses-grid">
+                <div class="house-card gryffindor" data-house="جريفندور" data-emoji="🦁" onclick="selectHouse(this)"><span class="house-emoji">🦁</span>جريفندور</div>
+                <div class="house-card ravenclaw" data-house="رافنكلو" data-emoji="🦅" onclick="selectHouse(this)"><span class="house-emoji">🦅</span>رافنكلو</div>
+                <div class="house-card hufflepuff" data-house="هافلباف" data-emoji="🦡" onclick="selectHouse(this)"><span class="house-emoji">🦡</span>هافلباف</div>
+                <div class="house-card slytherin-card" data-house="سليذرين" data-emoji="🐍" onclick="selectHouse(this)"><span class="house-emoji">🐍</span>سليذرين</div>
+            </div>
+            <button class="btn-start" id="btnStart" disabled onclick="startEscape()">⚡ ادخل الغرفة ⚡</button>
+            <p id="startError" style="color:#e74c3c;font-size:0.9em;"></p>
+            <div class="footer-credit">Aurelius Blackthorn</div>
+        </div>
+        <div class="escape-page" id="escapePage">
+            <div class="stage-indicator" id="stageIndicator"></div>
+            <div class="user-banner" id="userBanner"></div>
+            <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">🎵</button>
+            <div class="riddle-card" id="riddleCard">
+                <p class="riddle-title" id="riddleTitle"></p>
+                <p class="riddle-text" id="riddleText"></p>
+                <input type="text" class="answer-input" id="answerInput" placeholder="اكتب إجابتك هنا..." maxlength="60">
+                <br>
+                <button class="btn-check" id="btnCheck" onclick="checkEscapeAnswer()">🔮 تحقق</button>
+                <p id="feedbackMessage" style="min-height:28px; font-weight:bold;"></p>
+                <div class="article-box" id="articleBox"></div>
+                <button class="btn-next" id="btnNext" onclick="nextStage()">▶ المرحلة التالية</button>
+            </div>
+            <div class="footer-credit">Aurelius Blackthorn</div>
+        </div>
+        <div class="result-page" id="resultPage">
+            <div class="result-trophy" id="resultTrophy"></div>
+            <div class="result-card">
+                <h2 style="color:#c4a747;">🏆 انتهت غرفة الهروب</h2>
+                <p class="final-score" id="finalScore" style="font-size:2.8em; font-weight:bold; color:#fff;"></p>
+                <p style="color:#b8c5c0;">من أصل 5 تعاويذ</p>
+                <p class="result-comment" id="resultComment" style="color:#e0d5c1;"></p>
+                <div class="special-message" id="specialMessage"></div>
+            </div>
+            <button class="btn-restart" onclick="restartGame()">🔄 أعد المحاولة</button>
+            <div class="footer-credit">Aurelius Blackthorn</div>
+        </div>
+    </div>
+    <script>
+        let audioCtx = null;
+        let musicGain = null;
+        let musicNodes = [];
+        let musicPlaying = false;
+        let musicInterval = null;
+
+        function getAudioContext() {
+            if (!audioCtx) { audioCtx = new(window.AudioContext || window.webkitAudioContext)(); }
+            return audioCtx;
+        }
+        function playSound(type) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                if (type === 'select') {
+                    const o = ctx.createOscillator(), g = ctx.createGain();
+                    o.connect(g); g.connect(ctx.destination); o.type = 'sine';
+                    o.frequency.setValueAtTime(800, now); o.frequency.exponentialRampToValueAtTime(600, now + 0.08);
+                    g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    o.start(now); o.stop(now + 0.12);
+                } else if (type === 'start') {
+                    [523, 659, 784, 1047].forEach((f, i) => {
+                        const o = ctx.createOscillator(), g = ctx.createGain();
+                        o.connect(g); g.connect(ctx.destination); o.type = 'triangle';
+                        o.frequency.setValueAtTime(f, now + i * 0.1);
+                        g.gain.setValueAtTime(0.16, now + i * 0.1);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.22);
+                        o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.22);
+                    });
+                } else if (type === 'correct') {
+                    [660, 880, 1100, 1320].forEach((f, i) => {
+                        const o = ctx.createOscillator(), g = ctx.createGain();
+                        o.connect(g); g.connect(ctx.destination); o.type = 'sine';
+                        o.frequency.setValueAtTime(f, now + i * 0.07);
+                        g.gain.setValueAtTime(0.18, now + i * 0.07);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.28);
+                        o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.28);
+                    });
+                } else if (type === 'wrong') {
+                    const o = ctx.createOscillator(), g = ctx.createGain();
+                    o.connect(g); g.connect(ctx.destination); o.type = 'sawtooth';
+                    o.frequency.setValueAtTime(160, now); o.frequency.exponentialRampToValueAtTime(70, now + 0.35);
+                    g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    o.start(now); o.stop(now + 0.35);
+                } else if (type === 'fanfare') {
+                    [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => {
+                        const o = ctx.createOscillator(), g = ctx.createGain();
+                        o.connect(g); g.connect(ctx.destination); o.type = 'triangle';
+                        o.frequency.setValueAtTime(f, now + i * 0.09);
+                        g.gain.setValueAtTime(0.19, now + i * 0.09);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.32);
+                        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.32);
+                    });
+                }
+            } catch (e) {}
+        }
+        function startBackgroundMusic() {
+            if (musicPlaying) return;
+            const ctx = getAudioContext();
+            musicGain = ctx.createGain();
+            musicGain.gain.value = 0.08;
+            musicGain.connect(ctx.destination);
+            function playLoop() {
+                const now = ctx.currentTime;
+                const notes = [196, 220, 246, 261, 293, 329, 349, 392];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.value = freq;
+                    g.gain.setValueAtTime(0, now + i * 0.5);
+                    g.gain.linearRampToValueAtTime(0.03, now + i * 0.5 + 0.1);
+                    g.gain.linearRampToValueAtTime(0, now + i * 0.5 + 0.45);
+                    osc.connect(g);
+                    g.connect(musicGain);
+                    osc.start(now + i * 0.5);
+                    osc.stop(now + i * 0.5 + 0.5);
+                    musicNodes.push(osc);
+                });
+            }
+            playLoop();
+            musicInterval = setInterval(playLoop, 4000);
+            musicPlaying = true;
+            document.getElementById('musicToggle').textContent = '🔊';
+        }
+        function stopBackgroundMusic() {
+            if (!musicPlaying) return;
+            clearInterval(musicInterval);
+            musicNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+            musicNodes = [];
+            if (musicGain) musicGain.disconnect();
+            musicPlaying = false;
+            document.getElementById('musicToggle').textContent = '🔇';
+        }
+        function toggleMusic() {
+            if (musicPlaying) stopBackgroundMusic();
+            else startBackgroundMusic();
+        }
+        function createParticles(colors = ['#c4a747', '#b8c5c0', '#2ecc71']) {
+            const c = document.getElementById('particlesContainer');
+            c.innerHTML = '';
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                const s = Math.random() * 4 + 2;
+                p.style.width = s + 'px';
+                p.style.height = s + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.animationDuration = (Math.random() * 11 + 11) + 's';
+                p.style.animationDelay = (Math.random() * 13) + 's';
+                p.style.boxShadow = `0 0 ${s*2.5}px ${p.style.backgroundColor}`;
+                c.appendChild(p);
+            }
+        }
+
+        let selectedHouse = null;
+        let selectedHouseEmoji = null;
+        let userName = '';
+        let currentStage = 0;
+        let stageAnswers = [null, null, null, null, null];
+        let stageAnswered = false;
+        const totalStages = 5;
+
+        const riddles = [{
+            id: 1,
+            title: '✨ المرحلة الأولى — التعويذة الواقية',
+            text: 'أقوى تعويذة دفاعية معروفة، لا تحميك من التعاويذ فحسب،\nبل تطرد أحلك المخلوقات إذا كان قلبك نقيًا بما يكفي.\nتتطلب تركيزًا على أسعد ذكرياتك.\n\nما اسم هذه التعويذة؟',
+            acceptableAnswers: ['expecto patronum', 'اكسبكتو باترونوم', 'اكسبكتو باترونام', 'expecto patronum', 'إكسبكتو باترونوم', 'باترونوس', 'patronus'],
+            rewardMessage: '✅ إكسبكتو باترونوم! التعويذة التي أنقذت هاري مرات لا تحصى.',
+            article: '🪄 <strong>إكسبكتو باترونوم</strong> هي تعويذة دفاعية متقدمة تستدعي حارسًا روحانيًا (Patronus) يتخذ شكل حيوان فضي. كلما كانت ذكرياتك السعيدة أقوى، كان الحارس أقوى. استخدمها هاري بوتر لأول مرة في سن الثالثة عشرة لطرد الديمنتورات، وأتقنها لاحقًا حتى استطاع إنتاج باترونوس على هيئة أيل.'
+        }, {
+            id: 2,
+            title: '🩸 المرحلة الثانية — التعويذة المحرمة',
+            text: 'واحدة من التعاويذ الثلاثة المحرمة.\nتسبب ألمًا لا يطاق للضحية، وتستخدم للتعذيب.\nمن استخدمها على هاري بوتر في المقبرة؟\n\n(اذكر اسم التعويذة أو اسم مستخدمها)',
+            acceptableAnswers: ['كروسيو', 'crucio', 'cruciatus', 'بارتي كروتش', 'barty crouch', 'كروتش', 'كريستيان', 'تعويذة التعذيب'],
+            rewardMessage: '✅ كروسيو! بارتي كروتش جونيور هو من عذب هاري.',
+            article: '💀 <strong>كروسيو (Crucio)</strong> هي إحدى التعاويذ المحرمة التي تسبب ألمًا مبرحًا للضحية. استخدمها بارتي كروتش الابن متنكرًا في هيئة مودي أثناء درس الدفاع ضد السحر الأسود، ثم استخدمها على هاري في المقبرة بعد عودة فولدمورت. استخدامها على إنسان يستوجب السجن في أزكابان.'
+        }, {
+            id: 3,
+            title: '⚡ المرحلة الثالثة — تعويذة القتال',
+            text: 'تعويذة اخترعها سيفيروس سنيب عندما كان طالبًا.\nتسبب جروحًا عميقة وكأنها طعنات سيوف.\nاستخدمها هاري على دراكو مالفوي دون أن يعرف تأثيرها.\n\nما اسم هذه التعويذة الخطيرة؟',
+            acceptableAnswers: ['sectumsempra', 'سيكتومسيمبرا', 'سكتومسيمبرا', 'سيكتوم سيمبرا', 'تعويذة القطع', 'قطع'],
+            rewardMessage: '✅ سيكتومسيمبرا! التعويذة التي كادت تقتل دراكو.',
+            article: '🗡️ <strong>سيكتومسيمبرا (Sectumsempra)</strong> تعويذة سوداء اخترعها سيفيروس سنيب في سنوات دراسته بهوجورتس. تسبب جروحًا غائرة كأنها طعنات سيف، وقد استخدمها هاري على دراكو مالفوي في الحمام مما كاد يودي بحياته، لولا تدخل سنيب نفسه.'
+        }, {
+            id: 4,
+            title: '🪄 المرحلة الرابعة — تعويذة الرفع',
+            text: 'من أوائل التعاويذ التي يتعلمها طلاب السنة الأولى.\nترفع الأشياء في الهواء بحركة عصا معينة.\nلكن السؤال هنا:\n\nمن هو الأستاذ الذي درس هذه التعويذة لهاري وأصدقائه؟',
+            acceptableAnswers: ['فيليوس فيلتويك', 'فيلتويك', 'filius flitwick', 'flitwick', 'البروفيسور فيلتويك', 'استاذ التعاويذ', 'فيليوس', 'فليتفيق'],
+            rewardMessage: '✅ الأستاذ فيليوس فيلتويك! هو من علمهم Wingardium Leviosa.',
+            article: '📚 <strong>وينجارديوم ليفيوسا (Wingardium Leviosa)</strong> تعويذة رفع الأشياء، من أول التعاويذ التي يتعلمها الطلاب في هوجورتس. يتطلب تأديتها حركة معينة للعصا مع نطق دقيق. الأستاذ فيليوس فيلتويك، أستاذ التعاويذ ورئيس منزل رافنكلو، هو من علم هاري وأصدقائه هذه التعويذة.'
+        }, {
+            id: 5,
+            title: '💀 المرحلة الخامسة — السر الأعظم',
+            text: 'بعد كل التعاويذ، هناك سر واحد لم يفهمه فولدمورت.\nتعويذة قديمة، ليست من اختراع البشر.\nتحمي من الموت نفسه إذا ضحى أحدهم بحياته من أجلك.\n\nما اسم هذا السحر القديم الذي أنقذ هاري؟',
+            acceptableAnswers: ['تضحية الحب', 'تضحية الام', 'الحب', 'love', 'سحر التضحية', 'تضحية', 'protection', 'سحر الحماية'],
+            rewardMessage: '🎉 تضحية الحب! السحر الذي جعل فولدمورت عاجزًا عن قتل هاري.',
+            article: '❤️ <strong>تضحية الحب</strong> هي أقدم وأعمق أنواع السحر، ولا يمكن إنتاجها بتعويذة. عندما ضحت ليلي بوتر بحياتها لحماية ابنها هاري، تركت في دمه حماية جعلت فولدمورت عاجزًا عن لمسه. هذا السحر هو ما جعل هاري "الصبي الذي عاش"، وهو السر الذي لم يستطع فولدمورت فهمه أبدًا.'
+        }];
+
+        const stageThemes = [
+            { bg: '#0a1f2e', text: '#c0d0e0', accent: '#5a9ec0', cardBg: 'rgba(10,20,30,0.85)', cardBorder: 'rgba(90,158,192,0.3)', btnBg: '#1a3a5a', particles: ['#5a9ec0', '#c0d0e0', '#1a4a6a'] },
+            { bg: '#2e0a0a', text: '#e0c0c0', accent: '#c05a5a', cardBg: 'rgba(30,10,10,0.85)', cardBorder: 'rgba(192,90,90,0.3)', btnBg: '#5a1a1a', particles: ['#c05a5a', '#e0c0c0', '#8b2020'] },
+            { bg: '#1a1a0a', text: '#d0d0c0', accent: '#c0a050', cardBg: 'rgba(25,25,10,0.85)', cardBorder: 'rgba(192,160,80,0.3)', btnBg: '#4a4a1a', particles: ['#c0a050', '#d0d0c0', '#8a8a30'] },
+            { bg: '#0a2e1a', text: '#c0e0d0', accent: '#50c080', cardBg: 'rgba(10,30,20,0.85)', cardBorder: 'rgba(80,192,128,0.3)', btnBg: '#1a4a2a', particles: ['#50c080', '#c0e0d0', '#208040'] },
+            { bg: '#1a0a2e', text: '#d0c0e0', accent: '#8050c0', cardBg: 'rgba(20,10,30,0.85)', cardBorder: 'rgba(128,80,192,0.3)', btnBg: '#3a1a5a', particles: ['#8050c0', '#d0c0e0', '#402080'] }
+        ];
+
+        function applyTheme(stage) {
+            const t = stageThemes[Math.min(stage, 4)];
+            document.documentElement.style.setProperty('--bg-color', t.bg);
+            document.documentElement.style.setProperty('--text-color', t.text);
+            document.documentElement.style.setProperty('--accent-color', t.accent);
+            document.documentElement.style.setProperty('--card-bg', t.cardBg);
+            document.documentElement.style.setProperty('--card-border', t.cardBorder);
+            document.documentElement.style.setProperty('--btn-bg', t.btnBg);
+            document.body.style.backgroundColor = t.bg;
+            document.body.style.color = t.text;
+            createParticles(t.particles);
+        }
+
+        function selectHouse(card) {
+            playSound('select');
+            document.querySelectorAll('.house-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedHouse = card.dataset.house;
+            selectedHouseEmoji = card.dataset.emoji;
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('startError').textContent = '';
+        }
+
+        function startEscape() {
+            userName = document.getElementById('userName').value.trim();
+            if (!userName) {
+                document.getElementById('startError').textContent = '⚠️ من فضلك اكتب اسمك أولاً!';
+                return;
+            }
+            if (!selectedHouse) {
+                document.getElementById('startError').textContent = '⚠️ من فضلك اختر منزلك!';
+                return;
+            }
+            playSound('start');
+            document.getElementById('userBanner').innerHTML = `
+                <span class="user-name-display">👋 ${userName}</span> | ${selectedHouseEmoji} ${selectedHouse}
+                <br><span style="font-size:0.75em;">غرفة أسرار التعاويذ</span>`;
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('escapePage').classList.add('active');
+            document.getElementById('resultPage').classList.remove('active');
+            currentStage = 0;
+            stageAnswers = [null, null, null, null, null];
+            stageAnswered = false;
+            updateStageIndicator();
+            applyTheme(0);
+            loadStage(0);
+            if (!musicPlaying) startBackgroundMusic();
+        }
+
+        function loadStage(index) {
+            if (index >= totalStages) { finishEscapeRoom(true); return; }
+            currentStage = index;
+            stageAnswered = false;
+            const r = riddles[index];
+            document.getElementById('riddleTitle').textContent = r.title;
+            document.getElementById('riddleText').textContent = r.text;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('answerInput').className = 'answer-input';
+            document.getElementById('feedbackMessage').textContent = '';
+            document.getElementById('articleBox').classList.remove('show');
+            document.getElementById('articleBox').innerHTML = '';
+            document.getElementById('btnCheck').style.display = 'inline-block';
+            document.getElementById('btnCheck').disabled = false;
+            document.getElementById('btnNext').classList.remove('show');
+            document.getElementById('btnNext').style.display = 'none';
+            document.getElementById('answerInput').disabled = false;
+            updateStageIndicator();
+            applyTheme(index);
+            document.getElementById('answerInput').focus();
+        }
+
+        function checkEscapeAnswer() {
+            if (stageAnswered) return;
+            const userAnswer = document.getElementById('answerInput').value.trim();
+            if (!userAnswer) {
+                document.getElementById('feedbackMessage').textContent = '⚠️ اكتب إجابتك أولاً!';
+                return;
+            }
+            const r = riddles[currentStage];
+            const normalized = userAnswer.replace(/[ًٌٍَُِّْ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').trim().toLowerCase();
+            let isCorrect = false;
+            for (const acc of r.acceptableAnswers) {
+                const nAcc = acc.replace(/[ًٌٍَُِّْ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').trim().toLowerCase();
+                if (normalized === nAcc) { isCorrect = true; break; }
+            }
+            const inputEl = document.getElementById('answerInput');
+            const fbEl = document.getElementById('feedbackMessage');
+            const articleBox = document.getElementById('articleBox');
+
+            if (isCorrect) {
+                playSound('correct');
+                stageAnswered = true;
+                inputEl.classList.add('correct-flash');
+                fbEl.textContent = r.rewardMessage;
+                fbEl.style.color = '#2ecc71';
+                stageAnswers[currentStage] = userAnswer;
+                document.getElementById('btnCheck').disabled = true;
+                articleBox.innerHTML = r.article;
+                articleBox.classList.add('show');
+                document.getElementById('btnNext').classList.add('show');
+                document.getElementById('btnNext').style.display = 'inline-block';
+                document.getElementById('btnNext').textContent = currentStage >= totalStages - 1 ? '🏁 افتح الصندوق الأخير' : '▶ المرحلة التالية';
+                document.getElementById('btnNext').focus();
+            } else {
+                playSound('wrong');
+                inputEl.classList.add('wrong-flash');
+                fbEl.textContent = '❌ إجابة خاطئة! حاول مرة أخرى...';
+                fbEl.style.color = '#e74c3c';
+                articleBox.classList.remove('show');
+                setTimeout(() => {
+                    inputEl.classList.remove('wrong-flash');
+                    inputEl.disabled = false;
+                    document.getElementById('btnCheck').disabled = false;
+                    inputEl.focus();
+                }, 800);
+            }
+            updateStageIndicator();
+        }
+
+        function nextStage() {
+            playSound('click');
+            if (currentStage >= totalStages - 1) finishEscapeRoom(true);
+            else loadStage(currentStage + 1);
+        }
+
+        function updateStageIndicator() {
+            const container = document.getElementById('stageIndicator');
+            let html = '<span style="font-size:0.8em;">المرحلة:</span> ';
+            for (let i = 0; i < totalStages; i++) {
+                let cls = 'locked';
+                if (stageAnswers[i] !== null) cls = 'done';
+                else if (i === currentStage) cls = 'current';
+                html += `<span class="stage-dot ${cls}"></span>`;
+                if (i < totalStages - 1) html += '<span style="color:rgba(184,197,192,0.3);margin:0 2px;">—</span>';
+            }
+            container.innerHTML = html;
+        }
+
+        function finishEscapeRoom(success) {
+            playSound(success ? 'fanfare' : 'wrong');
+            stopBackgroundMusic();
+            document.getElementById('escapePage').classList.remove('active');
+            document.getElementById('resultPage').classList.add('active');
+            applyTheme(4);
+            const solvedCount = stageAnswers.filter(a => a !== null).length;
+            let trophy, comment;
+            if (solvedCount >= 5) {
+                trophy = '🏆';
+                comment = `مذهل يا ${userName}! 🎉 أنت خبير التعاويذ الأول في هوجورتس.`;
+            } else if (solvedCount >= 3) {
+                trophy = '🥈';
+                comment = `جيد جداً يا ${userName}! حللت ${solvedCount} تعاويذ.`;
+            } else {
+                trophy = '📚';
+                comment = `ادرس التعاويذ أكثر... العب مجدداً.`;
+            }
+            document.getElementById('resultTrophy').textContent = trophy;
+            document.getElementById('finalScore').textContent = `${solvedCount} / ${totalStages}`;
+            document.getElementById('resultComment').innerHTML = comment;
+
+            // الرسالة الخاصة
+            const specialMsg = document.getElementById('specialMessage');
+            specialMsg.innerHTML = `
+                <p style="margin-bottom:10px;">🐍 <strong>إلى طلاب سليذرين:</strong> الطموح والمكر أدواتكم، لكن تذكروا أن القوة الحقيقية تكمن في الذكاء لا القسوة. أنتم ورثة الثعبان، فكونوا جديرين بإرث العظمة.</p>
+                <p>🏰 <strong>إلى جميع طلاب هوجورتس:</strong> أيًا كان منزلك، تذكروا أن الشجاعة والحكمة والولاء والطموح لا قيمة لها إن لم تجتمع تحت راية الاحترام. المدرسة ليست مجرد جدران، بل بيت لكل ساحر وساحرة. حافظوا على سحرها.</p>
+            `;
+        }
+
+        function restartGame() {
+            stopBackgroundMusic();
+            document.getElementById('landingPage').classList.remove('hidden');
+            document.getElementById('escapePage').classList.remove('active');
+            document.getElementById('resultPage').classList.remove('active');
+            document.getElementById('userName').value = '';
+            document.querySelectorAll('.house-card').forEach(c => c.classList.remove('selected'));
+            selectedHouse = null;
+            document.getElementById('btnStart').disabled = true;
+            currentStage = 0;
+            stageAnswers = [null, null, null, null, null];
+            stageAnswered = false;
+            applyTheme(0);
+            document.getElementById('btnNext').style.display = 'none';
+            document.getElementById('btnCheck').style.display = 'inline-block';
+            document.getElementById('answerInput').value = '';
+            document.getElementById('articleBox').classList.remove('show');
+            document.getElementById('musicToggle').textContent = '🔇';
+        }
+
+        document.getElementById('answerInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !stageAnswered) {
+                e.preventDefault();
+                checkEscapeAnswer();
+            } else if (e.key === 'Tab' && !stageAnswered) {
+                e.preventDefault();
+                checkEscapeAnswer();
+            } else if (e.key === 'Enter' && stageAnswered) {
+                nextStage();
+            }
+        });
+        document.getElementById('userName').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') startEscape();
+        });
+        document.addEventListener('click', function() { getAudioContext(); }, { once: true });
+        createParticles();
+    </script>
+</body>
+</html>
